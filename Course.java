@@ -106,13 +106,22 @@ public class Course {
     //Equals
     /**
      *
-     * @param c1
+     * @param obj
      * @return
      */
-    public boolean equals(Course c1) {
-        if (courseNum.equalsIgnoreCase(c1.courseNum))
+    @Override
+    public boolean equals(Object obj) {
+        if (this == obj)
             return true;
-        return false;
+        if (!(obj instanceof Course))
+            return false;
+        Course other = (Course) obj;
+        return courseNum != null && courseNum.equalsIgnoreCase(other.courseNum);
+    }
+
+    @Override
+    public int hashCode() {
+        return courseNum == null ? 0 : courseNum.toLowerCase().hashCode();
     }
 
     //toString
