@@ -182,11 +182,21 @@ public class Student {
     //equals
     /**
      *
-     * @param student
+     * @param obj
      * @return
      */
-    public boolean equals(Student student) {
-        return (this.idNum == student.idNum);
+    @Override
+    public boolean equals(Object obj) {
+        if (this == obj)
+            return true;
+        if (!(obj instanceof Student))
+            return false;
+        return this.idNum == ((Student) obj).idNum;
+    }
+
+    @Override
+    public int hashCode() {
+        return Long.hashCode(idNum);
     }
 
     //printCoursesRegistered
